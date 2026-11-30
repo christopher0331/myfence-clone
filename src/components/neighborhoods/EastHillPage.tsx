@@ -37,6 +37,12 @@ import { buildImageUrl } from "@/lib/serviceAreaPhotoUtils";
 
 const RELATED_ARTICLES: RelatedArticle[] = [
   {
+    href: "/blog/best-fence-for-dogs-seattle",
+    title: "What's the Best Fence for a Dog in Seattle?",
+    description:
+      "How to plan a dog-friendly cedar privacy fence in the Puget Sound: city height limits, closing gaps without rotting the wood, gates, and what WDFW says about coyotes.",
+  },
+  {
     href: "/blog/cedar-privacy-fence-around-trees-wooded-lots",
     title: "Building a Cedar Privacy Fence Around Big Trees",
     description:
