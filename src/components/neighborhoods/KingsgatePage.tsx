@@ -25,6 +25,16 @@ import {
   type NeighborhoodFaqItem,
 } from "@/components/neighborhoods/structuredData";
 import NeighborhoodFaqSection from "@/components/neighborhoods/NeighborhoodFaqSection";
+import RelatedArticles, { type RelatedArticle } from "@/components/neighborhoods/RelatedArticles";
+
+const RELATED_ARTICLES: RelatedArticle[] = [
+  {
+    href: "/blog/cedar-privacy-fence-road-noise-puget-sound",
+    title: "Will a Cedar Privacy Fence Block Road Noise?",
+    description:
+      "How a solid cedar fence can take the edge off I-405 and arterial noise, what it cannot do, and the Kirkland height rules that apply to side, rear and arterial-facing lots.",
+  },
+];
 
 const CANONICAL = "https://myfence.com/service-areas/kirkland/kingsgate";
 const META_TITLE =
@@ -673,6 +683,8 @@ const KingsgatePage = () => {
       />
 
       <main>
+        <RelatedArticles articles={RELATED_ARTICLES} />
+
         {/* 14. Adjacent Neighborhoods */}
         <section className="py-16 bg-muted/50">
           <div className="container">
