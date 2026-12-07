@@ -25,6 +25,16 @@ import {
   type NeighborhoodFaqItem,
 } from "@/components/neighborhoods/structuredData";
 import NeighborhoodFaqSection from "@/components/neighborhoods/NeighborhoodFaqSection";
+import RelatedArticles, { type RelatedArticle } from "@/components/neighborhoods/RelatedArticles";
+
+const RELATED_ARTICLES: RelatedArticle[] = [
+  {
+    href: "/blog/cedar-privacy-fence-road-noise-puget-sound",
+    title: "Will a Cedar Privacy Fence Block Road Noise?",
+    description:
+      "West-rim lots above I-5 get a different answer than flat lots. How line of sight, weight, gaps and gates decide what a solid cedar fence can do about freeway noise, plus Seattle height limits.",
+  },
+];
 
 const CANONICAL = "https://myfence.com/service-areas/seattle/beacon-hill";
 const META_TITLE =
@@ -578,6 +588,8 @@ const BeaconHillPage = () => {
       />
 
       <main>
+        <RelatedArticles articles={RELATED_ARTICLES} />
+
         {/* 14. Adjacent Neighborhoods */}
         <section className="py-16 bg-muted/50">
           <div className="container">

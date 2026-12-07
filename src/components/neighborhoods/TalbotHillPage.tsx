@@ -25,6 +25,16 @@ import {
   type NeighborhoodFaqItem,
 } from "@/components/neighborhoods/structuredData";
 import NeighborhoodFaqSection from "@/components/neighborhoods/NeighborhoodFaqSection";
+import RelatedArticles, { type RelatedArticle } from "@/components/neighborhoods/RelatedArticles";
+
+const RELATED_ARTICLES: RelatedArticle[] = [
+  {
+    href: "/blog/cedar-privacy-fence-road-noise-puget-sound",
+    title: "Will a Cedar Privacy Fence Block Road Noise?",
+    description:
+      "What a solid cedar fence can and cannot do about arterial traffic noise, with the Renton height limits for fences along a street.",
+  },
+];
 
 const CANONICAL = "https://myfence.com/service-areas/renton/talbot-hill";
 const META_TITLE =
@@ -513,6 +523,8 @@ const TalbotHillPage = () => {
       />
 
       <main>
+        <RelatedArticles articles={RELATED_ARTICLES} />
+
         <section className="py-16 bg-muted/50">
           <div className="container">
             <div className="max-w-4xl mx-auto">

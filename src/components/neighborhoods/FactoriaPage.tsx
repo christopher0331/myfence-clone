@@ -25,6 +25,16 @@ import {
   type NeighborhoodFaqItem,
 } from "@/components/neighborhoods/structuredData";
 import NeighborhoodFaqSection from "@/components/neighborhoods/NeighborhoodFaqSection";
+import RelatedArticles, { type RelatedArticle } from "@/components/neighborhoods/RelatedArticles";
+
+const RELATED_ARTICLES: RelatedArticle[] = [
+  {
+    href: "/blog/cedar-privacy-fence-road-noise-puget-sound",
+    title: "Will a Cedar Privacy Fence Block Road Noise?",
+    description:
+      "What WSDOT and FHWA say makes a barrier work, and how a solid cedar fence fits near the I-90 and I-405 interchange, including Bellevue's front-yard exception that names noise attenuation.",
+  },
+];
 
 const CANONICAL = "https://myfence.com/service-areas/bellevue/factoria";
 const META_TITLE =
@@ -580,6 +590,8 @@ const FactoriaPage = () => {
       />
 
       <main>
+        <RelatedArticles articles={RELATED_ARTICLES} />
+
         {/* 14. Adjacent Neighborhoods */}
         <section className="py-16 bg-muted/50">
           <div className="container">
