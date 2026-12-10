@@ -11,19 +11,22 @@ import {
 import LeadCaptureTabs from "@/components/forms/LeadCaptureTabs";
 import FeaturedProject from "@/components/service-areas/FeaturedProject";
 
+// Next.js 16 passes params as a Promise. Reading params.city synchronously
+// makes the lookup fail and this route 404s, which is how photo-only
+// neighborhoods were landing in the sitemap without a working page.
 type NeighborhoodPageProps = {
-  params: {
+  params: Promise<{
     city: string;
     neighborhood: string;
-  };
+  }>;
 };
 
-export function generateMetadata({ params }: NeighborhoodPageProps): Metadata {
-  const cityName = getCityNameBySlug(params.city);
-  const neighborhoodName = getNeighborhoodNameBySlugs(
-    params.city,
-    params.neighborhood
-  );
+export async function generateMetadata({
+  params,
+}: NeighborhoodPageProps): Promise<Metadata> {
+  const { city, neighborhood } = await params;
+  const cityName = getCityNameBySlug(city);
+  const neighborhoodName = getNeighborhoodNameBySlugs(city, neighborhood);
 
   if (!cityName || !neighborhoodName) {
     return {
@@ -36,18 +39,16 @@ export function generateMetadata({ params }: NeighborhoodPageProps): Metadata {
     title: `${neighborhoodName} Fence Installation | ${cityName} | MyFence.com`,
     description: `Professional fence installation in ${neighborhoodName}, ${cityName}, WA. See recent projects and get a free quote. Call (253) 455-1885.`,
     alternates: {
-      canonical: `https://myfence.com/service-areas/${params.city}/${params.neighborhood}`,
+      canonical: `https://myfence.com/service-areas/${city}/${neighborhood}`,
     },
   };
 }
 
-export default function NeighborhoodPage({ params }: NeighborhoodPageProps) {
-  const cityName = getCityNameBySlug(params.city);
-  const neighborhoodName = getNeighborhoodNameBySlugs(
-    params.city,
-    params.neighborhood
-  );
-  const photos = getNeighborhoodPhotosBySlugs(params.city, params.neighborhood);
+export default async function NeighborhoodPage({ params }: NeighborhoodPageProps) {
+  const { city, neighborhood } = await params;
+  const cityName = getCityNameBySlug(city);
+  const neighborhoodName = getNeighborhoodNameBySlugs(city, neighborhood);
+  const photos = getNeighborhoodPhotosBySlugs(city, neighborhood);
 
   if (!cityName || !neighborhoodName || !photos.length) {
     notFound();
@@ -59,7 +60,7 @@ export default function NeighborhoodPage({ params }: NeighborhoodPageProps) {
       <section className="pt-20 md:pt-24 py-16 md:py-24 bg-gradient-to-b from-primary/5 to-background">
         <div className="container max-w-4xl mx-auto">
           <Link
-            href={`/service-areas/${params.city}`}
+            href={`/service-areas/${city}`}
             className="inline-flex items-center gap-2 text-primary hover:text-primary/80 mb-6 transition-colors"
           >
             &larr; Back to {cityName}
@@ -134,7 +135,7 @@ export default function NeighborhoodPage({ params }: NeighborhoodPageProps) {
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Link
-              href={`/service-areas/${params.city}`}
+              href={`/service-areas/${city}`}
               className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium shadow-sm hover:bg-accent hover:text-accent-foreground transition-colors"
             >
               {cityName} overview
