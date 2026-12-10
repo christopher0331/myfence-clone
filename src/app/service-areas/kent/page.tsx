@@ -15,11 +15,22 @@ export const metadata: Metadata = {
 };
 
 export default function KentPage() {
-  const neighborhoods = getNeighborhoodsForCity("kent").map((name) => ({
-    name,
-    description: `Fence installation and replacement projects completed in ${name}.`,
-    link: `/service-areas/kent/${slugifyLocation(name)}`,
-  }));
+  const neighborhoods = getNeighborhoodsForCity("kent").map((name) => {
+    const link = `/service-areas/kent/${slugifyLocation(name)}`;
+    if (name === "Cambridge") {
+      return {
+        name,
+        description:
+          "West Hill plat near Lake Fenwick, where fences follow City of Kent rules, corner-lot sight lines, and yards that sit close to I-5. Click to learn more →",
+        link,
+      };
+    }
+    return {
+      name,
+      description: `Fence installation and replacement projects completed in ${name}.`,
+      link,
+    };
+  });
 
   neighborhoods.push({
     name: "Kenton Firs",
