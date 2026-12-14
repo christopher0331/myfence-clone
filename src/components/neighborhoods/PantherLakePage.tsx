@@ -32,6 +32,16 @@ import {
 } from "@/components/neighborhoods/structuredData";
 import NeighborhoodFaqSection from "@/components/neighborhoods/NeighborhoodFaqSection";
 import { buildImageUrl } from "@/lib/serviceAreaPhotoUtils";
+import RelatedArticles, { type RelatedArticle } from "@/components/neighborhoods/RelatedArticles";
+
+const RELATED_ARTICLES: RelatedArticle[] = [
+  {
+    href: "/blog/corner-lot-cedar-privacy-fence-kent",
+    title: "Building a Cedar Privacy Fence on a Kent Corner Lot",
+    description:
+      "The 20-foot sight triangle at Kent street corners, plus gates, driveways, permits and HOA approval for a cedar privacy fence on a Panther Lake corner lot.",
+  },
+];
 
 
 const CANONICAL = "https://myfence.com/service-areas/kent/panther-lake";
@@ -588,6 +598,8 @@ const PantherLakePage = () => {
       />
 
       <main>
+        <RelatedArticles articles={RELATED_ARTICLES} />
+
         {/* Nearby */}
         <section className="py-16 bg-muted/50">
           <div className="container">

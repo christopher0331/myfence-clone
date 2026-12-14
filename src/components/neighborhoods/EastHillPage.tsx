@@ -37,6 +37,12 @@ import { buildImageUrl } from "@/lib/serviceAreaPhotoUtils";
 
 const RELATED_ARTICLES: RelatedArticle[] = [
   {
+    href: "/blog/corner-lot-cedar-privacy-fence-kent",
+    title: "Building a Cedar Privacy Fence on a Kent Corner Lot",
+    description:
+      "How Kent City Code 15.08.130 shapes a corner-lot fence on East Hill, where a solid cedar run should start and stop, and what to ask the city and your HOA.",
+  },
+  {
     href: "/blog/best-fence-for-dogs-seattle",
     title: "What's the Best Fence for a Dog in Seattle?",
     description:
