@@ -35,6 +35,12 @@ import NeighborhoodFaqSection from "@/components/neighborhoods/NeighborhoodFaqSe
 
 const RELATED_ARTICLES: RelatedArticle[] = [
   {
+    href: "/blog/corner-lot-cedar-privacy-fence-kent",
+    title: "Building a Cedar Privacy Fence on a Kent Corner Lot",
+    description:
+      "Kent's 20-foot sight triangle, gates and driveways, and how to plan solid cedar privacy on a Cambridge corner lot with short streets and cul-de-sac mouths.",
+  },
+  {
     href: "/blog/cedar-privacy-fence-road-noise-puget-sound",
     title: "Will a Cedar Privacy Fence Block Road Noise?",
     description:

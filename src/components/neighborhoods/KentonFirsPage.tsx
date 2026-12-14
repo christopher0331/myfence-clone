@@ -32,6 +32,16 @@ import {
 } from "@/components/neighborhoods/structuredData";
 import NeighborhoodFaqSection from "@/components/neighborhoods/NeighborhoodFaqSection";
 import { buildImageUrl } from "@/lib/serviceAreaPhotoUtils";
+import RelatedArticles, { type RelatedArticle } from "@/components/neighborhoods/RelatedArticles";
+
+const RELATED_ARTICLES: RelatedArticle[] = [
+  {
+    href: "/blog/corner-lot-cedar-privacy-fence-kent",
+    title: "Building a Cedar Privacy Fence on a Kent Corner Lot",
+    description:
+      "How the City of Kent's corner-lot sight triangle works alongside the Kenton Firs covenants and AACC approval when you plan a cedar privacy fence.",
+  },
+];
 
 const CANONICAL = "https://myfence.com/service-areas/kent/kenton-firs";
 const META_TITLE =
@@ -677,6 +687,8 @@ const KentonFirsPage = () => {
       />
 
       <main>
+        <RelatedArticles articles={RELATED_ARTICLES} />
+
         {/* Nearby */}
         <section className="py-16 bg-muted/50">
           <div className="container">
