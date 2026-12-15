@@ -77,6 +77,11 @@ assert.match(route, /deliverWebsiteLead/);
 assert.match(page, /<EstimateVideoForm \/>/);
 assert.match(page, /id="contact-us"/);
 assert.match(page, /grid-cols-1 lg:grid-cols-2/);
-assert.equal(home.includes("EstimateVideoForm"), false, "do not duplicate the pair on the home page");
+assert.match(home, /id="contact-form"/);
+assert.match(home, /EstimateVideoForm/);
+assert.match(home, /grid-cols-1 lg:grid-cols-2/);
+const homeVideoAt = home.indexOf("<EstimateVideoForm />");
+const homeContactAt = home.indexOf("<ContactForm />");
+assert.ok(homeVideoAt !== -1 && homeContactAt !== -1 && homeVideoAt < homeContactAt, "homepage video sits before Contact Us");
 
 console.log("estimateVideo: all assertions passed");
