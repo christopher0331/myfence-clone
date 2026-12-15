@@ -15,6 +15,7 @@ import { Loader2 } from "lucide-react";
 import { useFormBotGate } from "@/hooks/useFormBotGate";
 import { SmsSubmitDisclosure } from "@/components/forms/SmsSubmitDisclosure";
 import { buildSourcePage, deriveFormSku, getLeadAttribution, trackFormSubmit, trackLeadIntentOnce, trackLeadSubmitAttempt } from "@/lib/analytics";
+import { EstimateVideoForm } from "@/components/forms/EstimateVideoForm";
 import { SUBMIT_DISCLOSURE_CONSENT, crmFailureNotice, submitContactNotification, submitLeadToCrm } from "@/lib/leads";
 import { leadSubmitBlockReason, leadSubmitWarnings, shouldDeliverLead } from "@/lib/leadSubmitPolicy";
 
@@ -193,12 +194,15 @@ const ContactPage = () => {
           <a className="text-primary underline-offset-4 hover:underline" href="tel:+12534551885">
             (253) 455-1885
           </a>
-          . Or send us a message below.
+          . Upload a backyard video for an estimate, or send a message.
         </p>
 
+        <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+          <EstimateVideoForm />
+          <div id="contact-us">
         {isSubmitted ? (
           <div>
-            <div className="mt-8 text-center py-12 bg-card rounded-lg border shadow-sm">
+            <div className="text-center py-12 bg-card rounded-lg border shadow-sm">
               <div className="text-6xl mb-4">🎉</div>
               <h2 className="text-2xl font-semibold mb-2">Message Sent Successfully!</h2>
               <p className="text-muted-foreground mb-6">
@@ -216,17 +220,11 @@ const ContactPage = () => {
                 </Button>
               </div>
             </div>
-            <ServiceProviderRecommendations
-              customerName={`${formData.firstName} ${formData.lastName}`.trim()}
-              customerEmail={formData.email}
-              customerPhone={formData.phone}
-              customerAddress={formData.address}
-            />
           </div>
         ) : (
-          <div className="mt-6 grid grid-cols-1 md:grid-cols-[1.2fr_1fr] gap-8 items-start">
-            <div>
-              <p className="text-muted-foreground">
+          <div className="rounded-lg border bg-card p-6 shadow-sm">
+            <h2 className="text-2xl font-semibold tracking-tight">Contact Us</h2>
+              <p className="mt-2 text-muted-foreground">
                 Father & son owned and operated. We build with our proprietary
                 {" "}
                 <Link href="/fence-genius" className="text-primary hover:underline">
@@ -239,7 +237,7 @@ const ContactPage = () => {
               <form
                 onSubmit={handleSubmit}
                 onFocusCapture={() => trackLeadIntentOnce("form_start")}
-                className="grid md:grid-cols-2 gap-6 mt-6 relative"
+                className="grid grid-cols-1 gap-6 mt-6 relative"
               >
                 {botGate.trap}
                 <div className="space-y-4">
@@ -343,22 +341,31 @@ const ContactPage = () => {
                   <SmsSubmitDisclosure buttonLabel="Send Message" />
                 </div>
               </form>
-            </div>
-            <figure>
-              <div className="aspect-square w-full overflow-hidden rounded-lg shadow-elevated">
-                <img
-                  src="/lovable-uploads/5f84fd61-a240-4aab-9d39-9728f6a27f36.png"
-                  alt="Father and son fence contractors in Seattle from MyFence.com"
-                  loading="lazy"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <figcaption className="sr-only">
-                Father and son owned fence company using Fence Genius technology
-              </figcaption>
-            </figure>
           </div>
         )}
+          </div>
+        </div>
+        {isSubmitted ? (
+          <ServiceProviderRecommendations
+            customerName={`${formData.firstName} ${formData.lastName}`.trim()}
+            customerEmail={formData.email}
+            customerPhone={formData.phone}
+            customerAddress={formData.address}
+          />
+        ) : null}
+        <figure className="mt-10 max-w-xl">
+          <div className="aspect-square w-full overflow-hidden rounded-lg shadow-elevated">
+            <img
+              src="/lovable-uploads/5f84fd61-a240-4aab-9d39-9728f6a27f36.png"
+              alt="Father and son fence contractors in Seattle from MyFence.com"
+              loading="lazy"
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <figcaption className="sr-only">
+            Father and son owned fence company using Fence Genius technology
+          </figcaption>
+        </figure>
       </section>
     </main>
   );
