@@ -118,19 +118,31 @@ const Header = () => {
         </div>
 
         <nav className="hidden lg:flex items-center gap-8 pt-3">
-          {[
-            { to: "/privacy-fences", label: "Privacy Fences" },
-            { to: "/pre-staining-cedar-fence", label: "Cedar Fences" },
-            { to: "/fence-styles/cedar-steel-hybrid-fence", label: "Hybrid Fences" },
-          ].map((item) => (
-            <Link
-              key={item.to}
-              href={item.to}
-              className={`text-base transition-colors hover:text-primary ${pathname === item.to ? "text-primary" : "text-muted-foreground"}`}
-            >
-              {item.label}
-            </Link>
-          ))}
+          <Link
+            href="/privacy-fences"
+            className={`text-base transition-colors hover:text-primary ${pathname === "/privacy-fences" ? "text-primary" : "text-muted-foreground"}`}
+          >
+            Privacy Fences
+          </Link>
+          <DropdownMenu>
+            <DropdownMenuTrigger className="text-base text-muted-foreground transition-colors hover:text-primary flex items-center gap-1">
+              Fence Styles
+              <ChevronDown className="h-4 w-4" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent className="bg-background border z-50">
+              {[
+                { label: "Fence Styles", hash: "#fence-styles" },
+                { label: "Fence Post Options", hash: "#post-options" },
+                { label: "Upgrade Options", hash: "#add-on-options" },
+              ].map((section) => (
+                <DropdownMenuItem key={section.hash} asChild>
+                  <Link href={`/fence-styles${section.hash}`} scroll={false}>
+                    {section.label}
+                  </Link>
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
           <ServiceAreasDropdown />
           <Link
             href="/gallery"
@@ -149,6 +161,8 @@ const Header = () => {
             <DropdownMenuContent className="bg-background border z-50">
               {[
                 { label: "All Fence Styles", href: "/fence-styles#fence-styles" },
+                { label: "Cedar Fences", href: "/pre-staining-cedar-fence" },
+                { label: "Hybrid Fences", href: "/fence-styles/cedar-steel-hybrid-fence" },
                 { label: "Fence Post Options", href: "/fence-styles#post-options" },
                 { label: "Upgrade Options", href: "/fence-styles#add-on-options" },
                 { label: "Financing", href: "/financing" },
