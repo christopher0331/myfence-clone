@@ -135,6 +135,7 @@ const namedForms = [
   { key: "home-contact", type: "contact", where: "Home page contact form", path: "/" },
   { key: "inline-contact", type: "contact", where: "Home inline contact section", path: "/" },
   { key: "contact-page", type: "contact", where: "Contact page", path: "/contact" },
+  { key: "contact-video-estimate", type: "contact", where: "Contact page backyard video estimate", path: "/contact" },
   { key: "inline-quote", type: "quote", where: "Inline quote form (city pages, etc.)", path: "(multiple)" },
   { key: "quote-modal", type: "quote", where: "Global quote modal", path: "(global)" },
   { key: "referral", type: "referral", where: "Referrals page", path: "/referrals" },

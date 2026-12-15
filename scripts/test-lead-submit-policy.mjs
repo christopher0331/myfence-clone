@@ -53,6 +53,7 @@ assert.equal(/border|bg-amber|Checkbox/.test(disclosure), false);
 
 const formFiles = [
   ["src/components/pages/ContactPage.tsx", "Send Message"],
+  ["src/components/forms/EstimateVideoForm.tsx", "Send My Video"],
   ["src/components/forms/ContactForm.tsx", "Send Message"],
   ["src/components/forms/ServiceAreaContactForm.tsx", "Send Message"],
   ["src/components/forms/InlineQuoteForm.tsx", "Send Quote Request"],
@@ -100,10 +101,19 @@ assert.match(discounts, /buttonLabel="Claim My Discount!"/);
 assert.match(discounts, /buttonLabel="Get My Free Quote!"/);
 
 const leadRoute = readFileSync(new URL("../src/app/api/website-lead/route.ts", import.meta.url), "utf8");
-assert.match(leadRoute, /pushNote\("Text consent", body\.textConsent === true \? "Yes" : ""\)/);
+const leadDelivery = readFileSync(
+  new URL("../src/app/api/_lib/deliverWebsiteLead.ts", import.meta.url),
+  "utf8",
+);
+assert.match(
+  leadDelivery,
+  /pushNote\("Text consent", body\.textConsent === true \? "Yes" : ""\)/,
+);
 assert.equal(leadRoute.includes("consent_method"), false, "website-lead contract must stay unchanged");
+assert.equal(leadDelivery.includes("consent_method"), false, "website-lead contract must stay unchanged");
+assert.match(leadDelivery, /customer_id/, "website-lead must keep the CRM customer id");
 assert.equal(
-  /textConsent[^\n]*required|required[^\n]*textConsent/.test(leadRoute),
+  /textConsent[^\n]*required|required[^\n]*textConsent/.test(leadRoute + leadDelivery),
   false,
   "website-lead must not require text consent",
 );
