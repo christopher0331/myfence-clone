@@ -543,6 +543,7 @@ function ChoiceStep({
                 <OptimizedImage
                   src={style.img}
                   alt=""
+                  loading="eager"
                   className="aspect-[4/3] h-auto w-full object-cover"
                 />
                 <span className="block px-2 py-2 text-sm font-medium leading-tight">{style.title}</span>
