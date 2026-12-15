@@ -197,8 +197,9 @@ const ContactPage = () => {
           . Upload a backyard video for an estimate, or send a message.
         </p>
 
-        <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-          <EstimateVideoForm />
+        <div className="mt-8 mx-auto max-w-5xl">
+          <EstimateVideoForm
+            onsite={
           <div id="contact-us">
         {isSubmitted ? (
           <div>
@@ -344,6 +345,8 @@ const ContactPage = () => {
           </div>
         )}
           </div>
+            }
+          />
         </div>
         {isSubmitted ? (
           <ServiceProviderRecommendations

@@ -8,4 +8,7 @@
 
 alter table public.estimate_videos
   add column if not exists fence_style text,
-  add column if not exists how_found text;
+  add column if not exists how_found text,
+  add column if not exists city text,
+  add column if not exists state text,
+  add column if not exists zip text;

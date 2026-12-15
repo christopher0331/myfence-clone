@@ -66,6 +66,9 @@ function leadFields(body: Record<string, unknown>) {
     email: textField(body, "email"),
     phone: textField(body, "phone"),
     address: textField(body, "address"),
+    city: textField(body, "city").slice(0, 80),
+    state: textField(body, "state").slice(0, 20),
+    zip: textField(body, "zip").slice(0, 10),
     note: textField(body, "note").slice(0, 1000),
     fenceStyle: textField(body, "fenceStyle").slice(0, 120),
     howFound: textField(body, "howFound").slice(0, 80),
@@ -85,6 +88,9 @@ type VideoRow = {
   email: string;
   phone: string;
   address: string;
+  city: string | null;
+  state: string | null;
+  zip: string | null;
   note: string | null;
   fence_style: string | null;
   how_found: string | null;
@@ -111,6 +117,7 @@ async function startUpload(body: Record<string, unknown>) {
   const lead = leadFields(body);
   const leadError = estimateLeadBlock(lead);
   if (leadError) return json({ ok: false, error: leadError });
+  if (!lead.city || !lead.zip) return json({ ok: false, error: "City and ZIP are required." });
   const choiceError = estimateChoiceBlock(
     { fenceStyle: lead.fenceStyle, howFound: lead.howFound },
     { styles: publishedFenceStyleTitles(), found: howFoundLabels() },
@@ -150,6 +157,9 @@ async function startUpload(body: Record<string, unknown>) {
     email: lead.email,
     phone: lead.phone,
     address: lead.address,
+    city: lead.city,
+    state: lead.state || "WA",
+    zip: lead.zip,
     note: lead.note || null,
     fence_style: lead.fenceStyle,
     how_found: lead.howFound,
@@ -193,7 +203,7 @@ async function completeUpload(body: Record<string, unknown>) {
   const { data: row, error: rowError } = await admin
     .from("estimate_videos")
     .select(
-      "id, status, storage_path, content_type, upload_token, crm_customer_id, email_sent, first_name, last_name, email, phone, address, note, fence_style, how_found",
+      "id, status, storage_path, content_type, upload_token, crm_customer_id, email_sent, first_name, last_name, email, phone, address, city, state, zip, note, fence_style, how_found",
     )
     .eq("id", videoId)
     .maybeSingle();
@@ -252,6 +262,9 @@ async function completeUpload(body: Record<string, unknown>) {
     email: video.email,
     phone: video.phone,
     propertyAddress: video.address,
+    city: video.city || "",
+    state: video.state || "",
+    zip: video.zip || "",
     fenceType: "Video Estimate",
     fenceStyle: video.fence_style || "",
     message: noteLines.join("\n"),
