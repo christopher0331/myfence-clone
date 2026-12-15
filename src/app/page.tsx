@@ -119,7 +119,7 @@ export default function HomePage() {
             </div>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
               <EstimateVideoForm />
-              <Card className="glass-card">
+              <Card id="onsite-contact" className="glass-card">
                 <CardContent className="p-6 md:p-8">
                   <ContactForm />
                 </CardContent>

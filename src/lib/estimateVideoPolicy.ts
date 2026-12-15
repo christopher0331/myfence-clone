@@ -67,6 +67,21 @@ export function safeOriginalFilename(name: string): string {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+export const NOT_SURE_FENCE_STYLE = "I'm not sure";
+
+export function estimateChoiceBlock(
+  input: { fenceStyle: string; howFound: string },
+  allowed: { styles: readonly string[]; found: readonly string[] },
+): string | null {
+  const style = input.fenceStyle.trim();
+  const found = input.howFound.trim();
+  if (!allowed.found.includes(found)) return "Tell us how you found MyFence.";
+  if (style !== NOT_SURE_FENCE_STYLE && !allowed.styles.includes(style)) {
+    return "Choose a fence style, or I'm not sure.";
+  }
+  return null;
+}
+
 export function estimateLeadBlock(input: {
   firstName: string;
   lastName: string;

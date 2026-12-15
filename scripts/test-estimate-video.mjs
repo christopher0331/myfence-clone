@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import {
   ESTIMATE_VIDEO_BUCKET,
   ESTIMATE_VIDEO_MAX_BYTES,
+  estimateChoiceBlock,
   estimateLeadBlock,
   estimateVideoBlock,
   estimateVideoObjectPath,
@@ -53,6 +54,20 @@ assert.equal(
   }),
   null,
 );
+const allowed = { styles: ["Picture Frame Fence"], found: ["Google", "I'm not sure"] };
+assert.equal(
+  estimateChoiceBlock({ fenceStyle: "Picture Frame Fence", howFound: "Google" }, allowed),
+  null,
+);
+assert.equal(
+  estimateChoiceBlock({ fenceStyle: "I'm not sure", howFound: "I'm not sure" }, allowed),
+  null,
+);
+assert.match(
+  estimateChoiceBlock({ fenceStyle: "Invisible fence", howFound: "Google" }, allowed) ?? "",
+  /fence style/i,
+);
+
 assert.match(
   estimateLeadBlock({
     firstName: "",
@@ -74,6 +89,15 @@ for (const needle of ["serviceAreaPhotos", "content-feed", "job-videos", "crew-j
 }
 assert.match(route, /ESTIMATE_VIDEO_BUCKET/);
 assert.match(route, /deliverWebsiteLead/);
+assert.match(route, /fence_style/);
+assert.match(route, /how_found/);
+const form = readFileSync(new URL("../src/components/forms/EstimateVideoForm.tsx", import.meta.url), "utf8");
+assert.match(form, /Step \{step\} of \{STEPS\}/);
+assert.match(form, /Upload a video/);
+assert.match(form, /On-site visit/);
+assert.match(form, /How did you find us\?/);
+assert.match(form, /Which fence style should we price\?/);
+assert.match(form, /I'm not sure/);
 assert.match(page, /<EstimateVideoForm \/>/);
 assert.match(page, /id="contact-us"/);
 assert.match(page, /grid-cols-1 lg:grid-cols-2/);
