@@ -414,18 +414,18 @@ function PathStep({ onUpload, onOnsite }: { onUpload: () => void; onOnsite: () =
           </span>
         </button>
         <Link
-          href="/fence-genius"
+          href="/quote"
           className="relative z-10 order-1 flex flex-col rounded-xl border-2 border-primary bg-background p-8 text-center shadow-glow md:order-2 md:scale-105"
         >
           <span className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-primary/10 text-primary">
             <Sparkles className="h-8 w-8" aria-hidden="true" />
           </span>
-          <span className="mt-4 block text-2xl font-bold">Fence Genius</span>
+          <span className="mt-4 block text-2xl font-bold">Online Estimate</span>
           <span className="mt-2 block text-sm text-muted-foreground">
-            Our patented fence construction technology. It plans the fence before we build it, so the finished fence matches the plan.
+            Answer a few questions and see a fence price in minutes.
           </span>
           <span className="mt-5 inline-flex justify-center rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground">
-            See Fence Genius →
+            Start Online Estimate →
           </span>
         </Link>
         <button
