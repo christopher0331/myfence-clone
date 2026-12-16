@@ -95,6 +95,13 @@ const form = readFileSync(new URL("../src/components/forms/EstimateVideoForm.tsx
 assert.match(form, /Get an Estimate/);
 assert.match(form, /Upload your Video/);
 assert.match(form, /Schedule Appointment/);
+assert.match(form, /Online Estimate/);
+assert.match(form, /Start Online Estimate/);
+assert.match(form, /href="\/quote"/);
+assert.doesNotMatch(form, /Fence Genius/i);
+assert.doesNotMatch(form, /href="\/fence-genius"/);
+assert.match(form, /order-1[\s\S]*Online Estimate/);
+assert.match(form, /md:order-2[\s\S]*Online Estimate/);
 assert.match(form, /How did you find us\?/);
 assert.match(form, /Which fence style\?/);
 assert.match(form, /I'm not sure/);
