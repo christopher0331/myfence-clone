@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { AddressAutocomplete } from "@/components/ui/AddressAutocomplete";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -19,6 +20,7 @@ import {
   Loader2,
   MapPin,
   Search,
+  Sparkles,
   Upload,
   User,
   Users,
@@ -393,11 +395,11 @@ function PathStep({ onUpload, onOnsite }: { onUpload: () => void; onOnsite: () =
       <p className="mt-3 text-center text-sm uppercase tracking-wide text-muted-foreground">
         You will receive a response from us within 1 business day
       </p>
-      <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
+      <div className="mt-8 grid grid-cols-1 items-stretch gap-4 md:grid-cols-3">
         <button
           type="button"
           onClick={onOnsite}
-          className="rounded-xl border bg-background p-6 text-center shadow-sm transition-colors hover:border-primary"
+          className="order-2 rounded-xl border bg-background p-6 text-center shadow-sm transition-colors hover:border-primary md:order-1"
         >
           <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-muted">
             <User className="h-7 w-7" aria-hidden="true" />
@@ -411,10 +413,25 @@ function PathStep({ onUpload, onOnsite }: { onUpload: () => void; onOnsite: () =
             Schedule Appointment →
           </span>
         </button>
+        <Link
+          href="/quote"
+          className="relative z-10 order-1 flex flex-col rounded-xl border-2 border-primary bg-background p-8 text-center shadow-glow md:order-2 md:scale-105"
+        >
+          <span className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-primary/10 text-primary">
+            <Sparkles className="h-8 w-8" aria-hidden="true" />
+          </span>
+          <span className="mt-4 block text-2xl font-bold">Fence Genius</span>
+          <span className="mt-2 block text-sm text-muted-foreground">
+            Get an instant price. The quote tool is powered by Fence Genius for cedar, hogwire, and hybrid fences.
+          </span>
+          <span className="mt-5 inline-flex justify-center rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground">
+            Get an Instant Quote →
+          </span>
+        </Link>
         <button
           type="button"
           onClick={onUpload}
-          className="rounded-xl border bg-background p-6 text-center shadow-sm transition-colors hover:border-primary"
+          className="order-3 rounded-xl border bg-background p-6 text-center shadow-sm transition-colors hover:border-primary"
         >
           <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-muted">
             <Upload className="h-7 w-7" aria-hidden="true" />
