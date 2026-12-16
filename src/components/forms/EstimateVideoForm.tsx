@@ -530,7 +530,10 @@ function ContactStep({
           <Input id="estimate-email" name="email" type="email" value={formData.email} onChange={onChange} required autoComplete="email" inputMode="email" maxLength={255} />
         </div>
       </div>
-      <StepNav onBack={onBack} nextLabel="Next →" />
+      <StepNav
+        onBack={onBack}
+        action={<Button type="submit" variant="hero" className="rounded-full">Next →</Button>}
+      />
     </form>
   );
 }
@@ -626,7 +629,10 @@ function ChoiceStep({
           </button>
         </div>
       </div>
-      <StepNav onBack={onBack} nextLabel="Next →" />
+      <StepNav
+        onBack={onBack}
+        action={<Button type="submit" variant="hero" className="rounded-full">Next →</Button>}
+      />
     </form>
   );
 }
@@ -684,35 +690,34 @@ function VideoStep({
           placeholder="Gate location, slope, or anything we should watch for."
         />
       </div>
-      <div className="flex flex-col gap-3 sm:flex-row">
-        <Button type="button" variant="outline" onClick={onBack} disabled={isSubmitting}>
-          <ArrowLeft className="mr-2 h-4 w-4" />
-          Back
-        </Button>
-        <Button type="submit" variant="hero" disabled={isSubmitting}>
-          {isSubmitting ? (
-            <>
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-              {statusLine || "Sending…"}
-            </>
-          ) : (
-            BUTTON_LABEL
-          )}
-        </Button>
-      </div>
+      <StepNav
+        onBack={onBack}
+        action={
+          <Button type="submit" variant="hero" disabled={isSubmitting}>
+            {isSubmitting ? (
+              <>
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                {statusLine || "Sending…"}
+              </>
+            ) : (
+              BUTTON_LABEL
+            )}
+          </Button>
+        }
+      />
       <SmsSubmitDisclosure buttonLabel="Send My Video" />
     </form>
   );
 }
 
-function StepNav({ onBack, nextLabel }: { onBack: () => void; nextLabel: string }) {
+function StepNav({ onBack, action }: { onBack: () => void; action: React.ReactNode }) {
   return (
-    <div className="flex flex-col items-start gap-3">
-      <Button type="submit" variant="hero" className="rounded-full">{nextLabel}</Button>
-      <button type="button" onClick={onBack} className="inline-flex items-center text-sm font-medium text-primary">
+    <div className="flex items-center justify-between gap-3">
+      <button type="button" onClick={onBack} className="inline-flex shrink-0 items-center text-sm font-medium text-primary">
         <ArrowLeft className="mr-1 h-4 w-4" />
         Back
       </button>
+      {action}
     </div>
   );
 }
