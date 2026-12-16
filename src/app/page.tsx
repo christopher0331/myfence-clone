@@ -112,19 +112,16 @@ export default function HomePage() {
 
       <section id="contact-form" className="py-16 bg-muted/30">
         <div className="container mx-auto px-4 sm:px-6">
-          <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-8">
-              <h2 className="text-3xl font-bold mb-2">Contact Us</h2>
-              <p className="text-muted-foreground">Have questions? We're here to help with your fence project.</p>
-            </div>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-              <EstimateVideoForm />
-              <Card className="glass-card">
-                <CardContent className="p-6 md:p-8">
-                  <ContactForm />
-                </CardContent>
-              </Card>
-            </div>
+          <div className="max-w-5xl mx-auto">
+            <EstimateVideoForm
+              onsite={
+                <Card id="onsite-contact" className="glass-card">
+                  <CardContent className="p-6 md:p-8">
+                    <ContactForm />
+                  </CardContent>
+                </Card>
+              }
+            />
           </div>
         </div>
       </section>

@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import {
   ESTIMATE_VIDEO_BUCKET,
   ESTIMATE_VIDEO_MAX_BYTES,
+  estimateChoiceBlock,
   estimateLeadBlock,
   estimateVideoBlock,
   estimateVideoObjectPath,
@@ -53,6 +54,20 @@ assert.equal(
   }),
   null,
 );
+const allowed = { styles: ["Picture Frame Fence"], found: ["Google", "I'm not sure"] };
+assert.equal(
+  estimateChoiceBlock({ fenceStyle: "Picture Frame Fence", howFound: "Google" }, allowed),
+  null,
+);
+assert.equal(
+  estimateChoiceBlock({ fenceStyle: "I'm not sure", howFound: "I'm not sure" }, allowed),
+  null,
+);
+assert.match(
+  estimateChoiceBlock({ fenceStyle: "Invisible fence", howFound: "Google" }, allowed) ?? "",
+  /fence style/i,
+);
+
 assert.match(
   estimateLeadBlock({
     firstName: "",
@@ -74,14 +89,27 @@ for (const needle of ["serviceAreaPhotos", "content-feed", "job-videos", "crew-j
 }
 assert.match(route, /ESTIMATE_VIDEO_BUCKET/);
 assert.match(route, /deliverWebsiteLead/);
-assert.match(page, /<EstimateVideoForm \/>/);
+assert.match(route, /fence_style/);
+assert.match(route, /how_found/);
+const form = readFileSync(new URL("../src/components/forms/EstimateVideoForm.tsx", import.meta.url), "utf8");
+assert.match(form, /Get an Estimate/);
+assert.match(form, /Upload your Video/);
+assert.match(form, /Schedule Appointment/);
+assert.match(form, /How did you find us\?/);
+assert.match(form, /Which fence style\?/);
+assert.match(form, /I'm not sure/);
+assert.match(form, /Let's see if we build in your area/);
+assert.match(form, /nextdoor/);
+const found = readFileSync(new URL("../src/data/estimateHowFound.ts", import.meta.url), "utf8");
+assert.match(found, /Nextdoor/);
+assert.match(found, /Yard sign/);
+assert.match(found, /Friend or neighbor/);
+assert.match(page, /EstimateVideoForm/);
 assert.match(page, /id="contact-us"/);
-assert.match(page, /grid-cols-1 lg:grid-cols-2/);
+assert.equal(page.includes("lg:grid-cols-2"), false, "contact page must not show the form beside the stepper");
 assert.match(home, /id="contact-form"/);
 assert.match(home, /EstimateVideoForm/);
-assert.match(home, /grid-cols-1 lg:grid-cols-2/);
-const homeVideoAt = home.indexOf("<EstimateVideoForm />");
-const homeContactAt = home.indexOf("<ContactForm />");
-assert.ok(homeVideoAt !== -1 && homeContactAt !== -1 && homeVideoAt < homeContactAt, "homepage video sits before Contact Us");
+assert.equal(home.includes("lg:grid-cols-2"), false, "homepage must not show Contact Us beside the stepper");
+assert.match(home, /onsite=/);
 
 console.log("estimateVideo: all assertions passed");
