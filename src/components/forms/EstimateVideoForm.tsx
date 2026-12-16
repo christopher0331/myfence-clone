@@ -414,7 +414,7 @@ function PathStep({ onUpload, onOnsite }: { onUpload: () => void; onOnsite: () =
           </span>
         </button>
         <Link
-          href="/quote"
+          href="/fence-genius"
           className="relative z-10 order-1 flex flex-col rounded-xl border-2 border-primary bg-background p-8 text-center shadow-glow md:order-2 md:scale-105"
         >
           <span className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-primary/10 text-primary">
@@ -422,10 +422,10 @@ function PathStep({ onUpload, onOnsite }: { onUpload: () => void; onOnsite: () =
           </span>
           <span className="mt-4 block text-2xl font-bold">Fence Genius</span>
           <span className="mt-2 block text-sm text-muted-foreground">
-            Get an instant price. The quote tool is powered by Fence Genius for cedar, hogwire, and hybrid fences.
+            Our patented fence construction technology. It plans the fence before we build it, so the finished fence matches the plan.
           </span>
           <span className="mt-5 inline-flex justify-center rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground">
-            Get an Instant Quote →
+            See Fence Genius →
           </span>
         </Link>
         <button
