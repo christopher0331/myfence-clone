@@ -67,6 +67,25 @@ ${pageContent}`;
       }
     }
 
+    function settleWithin<T>(promise: Promise<T>, ms: number, onTimeout: () => void): Promise<T | null> {
+      return new Promise((resolve) => {
+        const timer = setTimeout(() => {
+          onTimeout();
+          resolve(null);
+        }, ms);
+        promise.then(
+          (value) => {
+            clearTimeout(timer);
+            resolve(value);
+          },
+          () => {
+            clearTimeout(timer);
+            resolve(null);
+          },
+        );
+      });
+    }
+
     async function fetchWithRetry(url: string, init: RequestInit, retries = 2) {
       let attempt = 0;
       while (true) {
@@ -81,9 +100,96 @@ ${pageContent}`;
 
     const errors: Record<string, string> = {};
 
-    // Call providers in parallel, but skip if env key missing.
-    const [geminiResult, chatgptResult, grokResult] = await Promise.allSettled([
-      (async () => {
+    async function summarizeWithGrok(): Promise<string | null> {
+      if (!grokApiKey) {
+        errors.grok = "Missing GROK_API_KEY";
+        return null;
+      }
+
+      // Chat Completions: POST https://api.x.ai/v1/chat/completions
+      // grok-4.3 accepts reasoning_effort "none" (fast, no reasoning tokens).
+      // grok-4.20 non-reasoning rejects reasoning_effort with 400, so the
+      // fallback omits it. max_tokens is deprecated; max_completion_tokens
+      // caps visible output. temperature is valid (0–2). Do not send
+      // presence_penalty, frequency_penalty, or stop — reasoning models 400 those.
+      const attempts: Array<{ model: string; reasoningEffort?: "none" }> = [
+        { model: "grok-4.3", reasoningEffort: "none" },
+        { model: "grok-4.20-0309-non-reasoning" },
+      ];
+
+      let lastError = "Grok API error: no response";
+
+      for (let i = 0; i < attempts.length; i++) {
+        const attempt = attempts[i];
+        const isLast = i === attempts.length - 1;
+        const body: Record<string, unknown> = {
+          model: attempt.model,
+          messages: [
+            { role: "system", content: "You are an enthusiastic sales assistant that creates POSITIVE, BENEFIT-FOCUSED summaries. NEVER mention drawbacks or considerations." },
+            { role: "user", content: prompt },
+          ],
+          max_completion_tokens: 500,
+          temperature: 0.7,
+        };
+        if (attempt.reasoningEffort) {
+          body.reasoning_effort = attempt.reasoningEffort;
+        }
+
+        const res = await fetch("https://api.x.ai/v1/chat/completions", {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${grokApiKey}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(body),
+        });
+
+        if (!res.ok) {
+          const { text } = await fetchJsonWithText(res);
+          const snippet = text?.slice(0, 200) ?? "";
+          lastError = `Grok API error (${attempt.model}): ${res.status} ${snippet}`.trim();
+          const modelOrEffortRejected =
+            res.status === 404 ||
+            (res.status === 400 && /reasoning[_ ]?effort|does not exist|not found|unknown model|invalid model/i.test(snippet));
+          if (!isLast && modelOrEffortRejected) {
+            console.warn(`Grok model ${attempt.model} unavailable (${res.status}); trying fallback`);
+            continue;
+          }
+          errors.grok = lastError;
+          return null;
+        }
+
+        const data = await res.json();
+        const content = data?.choices?.[0]?.message?.content ?? null;
+        if (typeof content === "string" && content.trim()) {
+          console.log("Grok summary generated with model:", data?.model ?? attempt.model);
+          return content;
+        }
+
+        lastError = `Grok API error (${attempt.model}): empty completion`;
+        if (!isLast) {
+          console.warn(`Grok model ${attempt.model} returned an empty completion; trying fallback`);
+          continue;
+        }
+      }
+
+      errors.grok = lastError;
+      return null;
+    }
+
+    // Each provider is isolated. A Gemini 402 or OpenAI 429 must not prevent Grok
+    // from returning a summary. Grok is started first and awaited with the others.
+    const grokTask = (async () => {
+      try {
+        return await summarizeWithGrok();
+      } catch (error) {
+        errors.grok = `Grok API error: ${error instanceof Error ? error.message : "request failed"}`;
+        return null;
+      }
+    })();
+
+    const geminiTask = (async () => {
+      try {
         if (!geminiApiKey) {
           errors.gemini = "Missing GOOGLE_GEMINI_API_KEY";
           return null;
@@ -107,9 +213,14 @@ ${pageContent}`;
         }
         const data = await res.json();
         return data?.candidates?.[0]?.content?.parts?.[0]?.text ?? null;
-      })(),
+      } catch (error) {
+        errors.gemini = `Gemini API error: ${error instanceof Error ? error.message : "request failed"}`;
+        return null;
+      }
+    })();
 
-      (async () => {
+    const chatgptTask = (async () => {
+      try {
         if (!openaiApiKey) {
           errors.chatgpt = "Missing OPENAI_API_KEY";
           return null;
@@ -136,56 +247,28 @@ ${pageContent}`;
         }
         const data = await res.json();
         return data?.choices?.[0]?.message?.content ?? null;
-      })(),
+      } catch (error) {
+        errors.chatgpt = `OpenAI API error: ${error instanceof Error ? error.message : "request failed"}`;
+        return null;
+      }
+    })();
 
-      (async () => {
-        if (!grokApiKey) {
-          errors.grok = "Missing GROK_API_KEY";
-          return null;
-        }
-
-        async function callGrok(model: string) {
-          const res = await fetch('https://api.x.ai/v1/chat/completions', {
-            method: 'POST',
-            headers: {
-              'Authorization': `Bearer ${grokApiKey}`,
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-              model,
-              messages: [
-                { role: 'system', content: 'You are an enthusiastic sales assistant that creates POSITIVE, BENEFIT-FOCUSED summaries. NEVER mention drawbacks or considerations.' },
-                { role: 'user', content: prompt }
-              ],
-              max_tokens: 500,
-              temperature: 0.7,
-            })
-          });
-          return res;
-        }
-
-        // Try the configured model first, then a fallback model if we get 404.
-        const primary = 'grok-2-latest';
-        let res = await callGrok(primary);
-        if (res.status === 404) {
-          res = await callGrok('grok-2');
-        }
-
-        if (!res.ok) {
-          const { text } = await fetchJsonWithText(res);
-          errors.grok = `Grok API error: ${res.status} ${text?.slice(0, 200) ?? ""}`.trim();
-          return null;
-        }
-
-        const data = await res.json();
-        return data?.choices?.[0]?.message?.content ?? null;
-      })(),
+    // Gemini and OpenAI are capped so a 429 retry or a hung request cannot hold
+    // back a Grok summary that is already ready.
+    const [grokSummary, geminiSummary, chatgptSummary] = await Promise.all([
+      grokTask,
+      settleWithin(geminiTask, 10_000, () => {
+        if (!errors.gemini) errors.gemini = "Gemini timed out";
+      }),
+      settleWithin(chatgptTask, 10_000, () => {
+        if (!errors.chatgpt) errors.chatgpt = "OpenAI timed out";
+      }),
     ]);
 
     const summaries = {
-      gemini: geminiResult.status === 'fulfilled' ? geminiResult.value : null,
-      chatgpt: chatgptResult.status === 'fulfilled' ? chatgptResult.value : null,
-      grok: grokResult.status === 'fulfilled' ? grokResult.value : null,
+      gemini: geminiSummary,
+      chatgpt: chatgptSummary,
+      grok: grokSummary,
     };
 
     // Log which providers succeeded
