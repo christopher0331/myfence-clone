@@ -16,10 +16,9 @@ export default function FenceStyleJobPhotos() {
   if (parts[0] !== "fence-styles" || parts.length < 2) return null;
 
   const fenceStyleSlug = parts[1];
-  const photos = getPhotosByFenceStyleSlug(fenceStyleSlug).slice(
-    0,
-    MAX_STYLE_PHOTOS
-  );
+  // Keep the newest registrations when a style is over the cap. Manifest order
+  // is oldest-first, and the section heading is "Recent installations".
+  const photos = getPhotosByFenceStyleSlug(fenceStyleSlug).slice(-MAX_STYLE_PHOTOS);
 
   if (!photos.length) {
     return <ProjectBeforeAfter fenceStyleSlug={fenceStyleSlug} />;

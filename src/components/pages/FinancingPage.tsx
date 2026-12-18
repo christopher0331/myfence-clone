@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import PaymentCalculator from "@/components/PaymentCalculator";
+import { YouTubeShortEmbed } from "@/components/YouTubeShortEmbed";
 import wisetackPhone from "@/assets/wisetack-phone-updated.png";
 
 const FinancingPage = () => {
@@ -173,6 +174,23 @@ const FinancingPage = () => {
         <p className="text-muted-foreground max-w-2xl">
           Turn your project into an affordable monthly payment. We'll help you find a plan that fits your budget.
         </p>
+      </section>
+
+      <section className="container pb-4">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-2xl md:text-3xl font-bold text-center mb-4">
+            Instant estimates and 0% down financing
+          </h2>
+          <p className="text-muted-foreground text-center max-w-2xl mx-auto mb-6">
+            Pick a fence style, draw your property line, and get an instant estimate. The short also covers 12-month interest-free financing with 0% down.
+          </p>
+          <div className="max-w-[340px] mx-auto">
+            <YouTubeShortEmbed
+              videoId="xlMhdByM9Q0"
+              title="Instant Fence Estimates and 0% Down Financing | MyFence.com"
+            />
+          </div>
+        </div>
       </section>
 
       {/* Payment Calculator */}
