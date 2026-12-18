@@ -4,8 +4,8 @@ import { useState, useEffect } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Sparkles, ChevronDown, ChevronUp, Loader2 } from "lucide-react";
+import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { useToast } from "@/hooks/use-toast";
 
 interface ArticleSummaryProps {
   pageTitle: string;
@@ -29,17 +29,26 @@ export const ArticleSummary = ({
   const [summaries, setSummaries] = useState<Summaries | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
-  const { toast } = useToast();
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   // Reset summaries when page content changes
   useEffect(() => {
     setSummaries(null);
     setIsExpanded(false);
+    setErrorMessage(null);
   }, [pageTitle, pageContent]);
+
+  const reportFailure = (title: string, description: string) => {
+    setSummaries(null);
+    setIsExpanded(false);
+    setErrorMessage(description);
+    toast.error(title, { description });
+  };
 
   const generateSummary = async () => {
     setIsLoading(true);
     setIsExpanded(true);
+    setErrorMessage(null);
 
     try {
       const { data, error } = await supabase.functions.invoke('summarize-article', {
@@ -48,13 +57,10 @@ export const ArticleSummary = ({
 
       if (error) {
         console.error('Error generating summary:', error);
-        
-        toast({
-          variant: "destructive",
-          title: "Failed to generate summaries",
-          description: "Please try again later.",
-        });
-        setIsExpanded(false);
+        reportFailure(
+          "Failed to generate summaries",
+          "The summary service didn't respond. Please try again later.",
+        );
         return;
       }
 
@@ -64,30 +70,25 @@ export const ArticleSummary = ({
         : 0;
 
       if (!nextSummaries || successCount === 0) {
-        const providerErrors = data?.errors ? Object.values(data.errors).filter(Boolean).join(" | ") : "";
-        toast({
-          variant: "destructive",
-          title: "AI summary temporarily unavailable",
-          description: providerErrors ? providerErrors : "Please try again later.",
-        });
-        setSummaries(null);
-        setIsExpanded(false);
+        console.error('Summary providers failed:', data?.errors ?? data);
+        reportFailure(
+          "AI summary temporarily unavailable",
+          "We couldn't generate a summary right now. Please try again in a moment.",
+        );
         return;
       }
 
       setSummaries(nextSummaries);
-      toast({
-        title: "Summary generated!",
+      setErrorMessage(null);
+      toast.success("Summary generated!", {
         description: `${successCount} AI ${successCount === 1 ? 'summary' : 'summaries'} created successfully.`,
       });
     } catch (error) {
       console.error('Unexpected error:', error);
-      toast({
-        variant: "destructive",
-        title: "An error occurred",
-        description: "Please try again later.",
-      });
-      setIsExpanded(false);
+      reportFailure(
+        "An error occurred",
+        "Something went wrong while generating the summary. Please try again later.",
+      );
     } finally {
       setIsLoading(false);
     }
@@ -110,13 +111,18 @@ export const ArticleSummary = ({
               <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
                 {summaryDescription}
               </p>
+              {errorMessage && (
+                <p className="text-destructive mb-6 max-w-2xl mx-auto" role="alert">
+                  {errorMessage}
+                </p>
+              )}
               <Button 
                 onClick={generateSummary}
                 className="gap-2 hover-scale"
                 size="lg"
               >
                 <Sparkles className="h-5 w-5" />
-                Generate AI Summary
+                {errorMessage ? "Try Again" : "Generate AI Summary"}
               </Button>
             </div>
           )}
@@ -130,10 +136,10 @@ export const ArticleSummary = ({
 
           {summaries && isExpanded && (
             <div className="space-y-4 mt-6">
-              {/* Display first available summary - prefer gemini, fallback to grok or chatgpt */}
-              {(summaries.gemini || summaries.grok || summaries.chatgpt) && (
+              {/* Visible summary prefers Grok. Gemini and ChatGPT remain fallbacks. */}
+              {(summaries.grok || summaries.gemini || summaries.chatgpt) && (
                 <div className="prose prose-sm md:prose-base max-w-none text-left bg-muted/30 rounded-lg p-6 [&_h2]:text-foreground [&_h2]:font-bold [&_h2]:text-lg [&_h2]:mb-3 [&_h2]:mt-4 [&_h2:first-child]:mt-0 [&_ul]:list-none [&_ul]:space-y-2 [&_li]:text-foreground [&_p]:text-foreground [&_hr]:my-4 [&_hr]:border-border">
-                  {(summaries.gemini || summaries.grok || summaries.chatgpt || '').split('\n').map((line, i) => {
+                  {(summaries.grok || summaries.gemini || summaries.chatgpt || '').split('\n').map((line, i) => {
                     if (line.startsWith('## ')) {
                       return <h2 key={i}>{line.replace('## ', '')}</h2>;
                     } else if (line.startsWith('• ')) {
@@ -148,18 +154,18 @@ export const ArticleSummary = ({
                 </div>
               )}
               
-              {/* Hidden additional summaries for SEO */}
-              {summaries.chatgpt && summaries.gemini && (
+              {/* Hidden additional summaries for SEO. Skip the one already shown. */}
+              {summaries.gemini && summaries.grok && (
+                <div className="sr-only" aria-hidden="true">
+                  <h4>Gemini Summary:</h4>
+                  {summaries.gemini}
+                </div>
+              )}
+
+              {summaries.chatgpt && (summaries.grok || summaries.gemini) && (
                 <div className="sr-only" aria-hidden="true">
                   <h4>ChatGPT Summary:</h4>
                   {summaries.chatgpt}
-                </div>
-              )}
-              
-              {summaries.grok && summaries.gemini && (
-                <div className="sr-only" aria-hidden="true">
-                  <h4>Grok Summary:</h4>
-                  {summaries.grok}
                 </div>
               )}
               
