@@ -16,9 +16,10 @@ export default function FenceStyleJobPhotos() {
   if (parts[0] !== "fence-styles" || parts.length < 2) return null;
 
   const fenceStyleSlug = parts[1];
+  // Keep the 24-photo cap, but prefer the newest tagged jobs so nightly
+  // media-pass photos still render after a style already has 24 images.
   const photos = getPhotosByFenceStyleSlug(fenceStyleSlug).slice(
-    0,
-    MAX_STYLE_PHOTOS
+    -MAX_STYLE_PHOTOS
   );
 
   if (!photos.length) {
