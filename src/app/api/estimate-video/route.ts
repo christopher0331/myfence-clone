@@ -104,7 +104,7 @@ export async function POST(req: Request) {
     return json({ ok: false, error: "Invalid JSON" }, 400);
   }
 
-  const gate = guardLeadRequest(req, body);
+  const gate = await guardLeadRequest(req, body);
   if (gate.blocked) return fakeLeadSuccess();
 
   const action = textField(body, "action");
