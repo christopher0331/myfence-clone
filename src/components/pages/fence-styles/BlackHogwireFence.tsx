@@ -366,6 +366,7 @@ const BlackHogwireFence = () => {
               heading="More hog wire installs"
               description="Cedar-frame black hogwire installs, including a drone pass over a finished run."
               videos={[
+                { videoId: "vdEtnZtoH3U", title: "Kiln Dried Cedar Hog Wire Fence in Covington" },
                 { videoId: "SG4HnFojPF0", title: "Six Foot Black Hog Wire Fence in Covington" },
                 { videoId: "yxXlZXlHZww", title: "MyFence.com: Hog Wire Fence in King County" },
                 { videoId: "NzhRkv9N9dM", title: "MyFence.com: Hog Wire Fence in Washington" },

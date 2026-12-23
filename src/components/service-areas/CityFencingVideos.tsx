@@ -75,6 +75,7 @@ const CITY_FENCING: Record<string, CityFencingCopy> = {
       "From family-oriented neighborhoods to larger residential lots, every Covington fence we build combines engineering precision with local craftsmanship to protect and enhance your property.",
     ],
     videos: [
+      { videoId: "vdEtnZtoH3U", title: "Kiln Dried Cedar Hog Wire Fence in Covington" },
       { videoId: "SG4HnFojPF0", title: "Six Foot Black Hog Wire Fence in Covington" },
       { videoId: "2nysklK-lZ0", title: "Covington Fencing" },
       { videoId: "pN0wqFY3g9s", title: "Fence Contractor in Covington, WA by MyFence.com" },
