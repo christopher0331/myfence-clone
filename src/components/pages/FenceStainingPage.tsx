@@ -107,6 +107,7 @@ const FenceStainingPage = () => {
             heading="Pre-stained cedar in the field"
             description="Finished stained cedar installs that show why shop staining beats a last-minute brush job on site."
             videos={[
+              { videoId: "FsVoluXow6Q", title: "How We Pre Stain Cedar Fence Rails | MyFence.com" },
               { videoId: "gzAzQLdfqDA", title: "MyFence.com installing another perfect pre stained cedar fence in Washington!" },
               { videoId: "fbjj-uak5U4", title: "Pre Stained Cedar Fence in Ravensdale by MyFence.com" },
               { videoId: "P8I-fsgexEQ", title: "Popular Fence Upgrades" },
