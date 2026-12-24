@@ -134,6 +134,18 @@ const CITY_FENCING: Record<string, CityFencingCopy> = {
       },
     ],
   },
+  Puyallup: {
+    paragraphs: [
+      "Watch a completed steel and cedar hybrid fence in Puyallup. Black powder-coated Barrier Boss deep-groove steel panels sit in cedar framing for full privacy with no gaps between boards.",
+      "From valley lots near downtown to South Hill grades, every Puyallup fence we build is measured with Fence Genius and planned for Pierce County rain, clay soils, and lasting curb appeal.",
+    ],
+    videos: [
+      {
+        videoId: "pBHE_M3SL_Y",
+        title: "Steel and Cedar Hybrid Fence in Puyallup | MyFence.com",
+      },
+    ],
+  },
 };
 
 export default function CityFencingVideos({

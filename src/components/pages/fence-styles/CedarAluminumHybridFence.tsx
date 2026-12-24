@@ -18,6 +18,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { YouTubeShortsGallery } from "@/components/YouTubeShortEmbed";
 import {
   getNeighborhoodPhotosBySlugs,
   buildImageUrl,
@@ -348,28 +349,24 @@ const CedarAluminumHybridFence = () => {
           );
         })()}
 
-        {/* Installation Video */}
+        {/* Installation Videos */}
         <section className="py-16">
           <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto flex flex-col md:flex-row gap-10 items-center">
-              <div className="w-full md:w-56 shrink-0">
-                <AspectRatio ratio={9 / 16}>
-                  <iframe
-                    className="rounded-lg shadow-2xl w-full h-full"
-                    src="https://www.youtube-nocookie.com/embed/Z3kSNBDkHck?playsinline=1&rel=0&modestbranding=1&vq=hd1080"
-                    title="Steel Cedar Hybrid Fence Gate — Maple Valley"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                    loading="lazy"
-                  />
-                </AspectRatio>
-              </div>
-              <div>
-                <h2 className="text-3xl font-bold mb-4">Completed Project — Maple Valley</h2>
-                <p className="text-muted-foreground">
-                  A finished steel cedar hybrid fence installed in Maple Valley. This clip shows the completed gate — smooth operation, matching corrugated steel panels, and the same cedar framing as the fence line.
-                </p>
-              </div>
+            <div className="max-w-4xl mx-auto">
+              <YouTubeShortsGallery
+                heading="Completed Projects — Puyallup and Maple Valley"
+                description="A custom steel and cedar hybrid fence in Puyallup uses black powder-coated Barrier Boss deep-groove steel panels with cedar framing for 100% privacy and no gaps. The Maple Valley clip shows a finished hybrid gate with matching corrugated steel panels and the same cedar framing as the fence line."
+                videos={[
+                  {
+                    videoId: "pBHE_M3SL_Y",
+                    title: "Steel and Cedar Hybrid Fence in Puyallup | MyFence.com",
+                  },
+                  {
+                    videoId: "Z3kSNBDkHck",
+                    title: "Steel Cedar Hybrid Fence Gate — Maple Valley",
+                  },
+                ]}
+              />
             </div>
           </div>
         </section>
