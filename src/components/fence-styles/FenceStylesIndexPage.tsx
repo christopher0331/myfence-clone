@@ -252,6 +252,7 @@ const FenceStylesIndexPage = () => {
           heading="Gate walkthroughs"
           description="Latch operation, hardware details, and a horizontal cedar gate — the same construction we spec with every style."
           videos={[
+            { videoId: "2PC0Am7ALtc", title: "How We Build an Anti Sag Cedar Gate | MyFence.com" },
             { videoId: "6wKJ14G4kOU", title: "DONT make this mistake for your new fence gate!" },
             { videoId: "6mHu-tQY2_s", title: "MyFence.com Gate Walkthrough" },
             { videoId: "oiAB648CnnY", title: "MyFence.com Gate Info & Latch Operation" },
