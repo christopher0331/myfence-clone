@@ -7,6 +7,7 @@ import ImageGrid from "@/components/blog/ImageGrid";
 import { Card, CardContent } from "@/components/ui/card";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import LiteYouTubeEmbed from "@/components/LiteYouTubeEmbed";
+import { YouTubeShortEmbed } from "@/components/YouTubeShortEmbed";
 
 export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
@@ -72,6 +73,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     AspectRatio,
     OptimizedImage,
     LiteYouTubeEmbed,
+    YouTubeShortEmbed,
     ...components,
   };
 }
